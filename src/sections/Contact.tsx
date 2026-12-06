@@ -1,54 +1,60 @@
-import { ArrowUpRight, Mail } from 'lucide-react';
-import { FaGithub as Github, FaLinkedin as Linkedin } from 'react-icons/fa';
-import { profile } from '@/data/portfolio';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { profile } from '@/data/site';
+import { UniverseBadge } from '@/components/portfolio/UniverseBadge';
+import { useScroll } from '@/hooks/useScroll';
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+  const { scrollTo } = useScroll();
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
+
   return (
-    <section id="contact" className="section-pad pb-24">
-      <div className="container-narrow border-y border-border/60 py-10 md:py-16">
-        <p className="eyebrow">Contact</p>
-        <div className="mt-7 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            <h2 className="max-w-4xl font-display text-5xl font-medium leading-[.9] tracking-[-.065em] md:text-7xl">
-              Have a useful problem to solve?
-            </h2>
-            <p className="mt-7 max-w-xl leading-7 text-muted-foreground">
-              I'm open to software engineering, full-stack, backend, and AI/ML internship conversations.
+    <section id="contact" data-theme="dark" className="relative flex min-h-[100svh] flex-col justify-between pt-32">
+      <div className="wrap">
+        <p className="meta">06 · Contact</p>
+        <p className="it mt-10 text-[clamp(2rem,5vw,4.6rem)] leading-none">Have an interesting idea?</p>
+        <h2 className="disp mt-3 whitespace-nowrap text-[clamp(2.6rem,10.4vw,12.5rem)]" data-stretch-wide>
+          LET'S BUILD
+          <br />
+          SOMETHING.
+        </h2>
+
+        <div className="mt-14 grid grid-cols-12 items-end gap-x-6 gap-y-10">
+          <div className="col-span-12 lg:col-span-8">
+            <a href={`mailto:${profile.email}`} className="u-link break-all text-[clamp(1.4rem,3.4vw,3rem)] font-semibold tracking-[-0.02em] text-bone" data-cursor="Write ✉">
+              {profile.email}
+            </a>
+            <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3 font-plex text-xs uppercase tracking-[0.08em]">
+              <button onClick={copy} className="u-link text-[#8fa2ff]">{copied ? 'Copied ✓' : 'Copy email'}</button>
+              <a className="u-link" href={profile.socials.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a className="u-link" href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a className="u-link" href={profile.socials.leetcode} target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
+              <a className="u-link" href={profile.resumePath} download>Résumé ↓</a>
+            </div>
+          </div>
+          <div className="col-span-12 flex items-center gap-5 lg:col-span-4 lg:justify-end">
+            <UniverseBadge size={120} dark />
+            <p className="max-w-[13rem] text-sm leading-snug text-bone/60">
+              Prefer something playful? <Link to="/" className="u-link text-bone">Walk around my 3D campus</Link>.
             </p>
           </div>
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 self-end rounded-lg bg-primary/10 px-5 py-3 text-lg font-medium text-primary transition hover:bg-primary/20 hover:text-accent"
-          >
-            <Mail className="h-4 w-4" /> {profile.email} <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </div>
-        <div className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-border/60 pt-5 font-mono text-xs uppercase tracking-[.12em] text-muted-foreground">
-          <a
-            className="rounded-lg border border-border/60 bg-surface/60 px-4 py-2 hover:bg-primary/5 transition hover:text-primary"
-            href={profile.socials.github}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Github className="mr-1 inline h-3.5 w-3.5" /> GitHub
-          </a>
-          <a
-            className="rounded-lg border border-border/60 bg-surface/60 px-4 py-2 hover:bg-primary/5 transition hover:text-primary"
-            href={profile.socials.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Linkedin className="mr-1 inline h-3.5 w-3.5" /> LinkedIn
-          </a>
-          <a
-            href={profile.resumePath}
-            download
-            className="rounded-lg bg-primary/10 px-4 py-2 hover:bg-primary/20 transition"
-          >
-            Download résumé
-          </a>
         </div>
       </div>
+
+      <footer className="wrap mt-24 flex flex-wrap items-center justify-between gap-3 border-t rule py-5 meta">
+        <span>© {new Date().getFullYear()} Aman Kumar</span>
+        <span>Designed and built by me, in Delhi</span>
+        <button onClick={() => scrollTo('#top')} className="u-link">Back to top ↑</button>
+      </footer>
     </section>
   );
 }

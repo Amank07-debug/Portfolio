@@ -1,54 +1,63 @@
-import { ArrowDownRight, Download } from 'lucide-react';
-import { profile } from '@/data/portfolio';
+import { hero, profile } from '@/data/site';
+import { LiveName } from '@/components/portfolio/LiveName';
+import { UniverseBadge } from '@/components/portfolio/UniverseBadge';
+import { Workbench } from '@/components/portfolio/Workbench';
 import { useScroll } from '@/hooks/useScroll';
 
 export default function Hero() {
   const { scrollTo } = useScroll();
 
   return (
-    <section id="top" className="section-pad relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
-      <div className="blob blob-1" aria-hidden="true" />
-      <div className="blob blob-2" aria-hidden="true" />
-      <div className="blob blob-3" aria-hidden="true" />
+    <section id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-20">
+      <div className="wrap flex justify-between pt-4 meta" data-hero-fade>
+        <span>Portfolio · 2024 → 2026</span>
+        <span className="hidden sm:inline">28.59° N, 77.02° E · Dwarka, New Delhi</span>
+      </div>
 
-      <div className="container-narrow relative">
-        <div className="grid items-end gap-10 lg:grid-cols-[1.55fr_.45fr]">
-          <div>
-            <p className="eyebrow mb-7">Portfolio · 2026</p>
-            <h1 className="max-w-4xl font-display text-[clamp(3.1rem,8vw,7.5rem)] font-medium leading-[.9] tracking-[-.075em] text-foreground">
-              I build useful software and{' '}
-              <em className="font-normal text-gradient">data-driven</em>{' '}
-              products.
-            </h1>
+      <div className="wrap relative grid flex-1 grid-cols-12 items-center gap-x-6 gap-y-8 py-8 lg:py-4">
+        <div className="col-span-12 lg:col-span-5">
+          <p className="it text-[clamp(2.2rem,4.2vw,4rem)] leading-[1]" data-hero-fade>
+            Developer.
+            <br />
+            Builder.
+            <br />
+            <span className="text-cobalt">Curious mind.</span>
+          </p>
+          <p className="mt-7 max-w-md text-[1.05rem] leading-relaxed text-char/80" data-hero-fade>
+            {hero.statement}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4" data-hero-fade>
+            <a href={profile.resumePath} download className="group inline-flex items-center gap-3 bg-char px-5 py-3 font-plex text-xs uppercase tracking-[0.08em] text-bone transition-colors hover:bg-cobalt" data-cursor="PDF ↓">
+              Résumé
+              <span className="transition-transform group-hover:translate-y-0.5">↓</span>
+            </a>
+            <p className="flex items-center gap-2.5 font-plex text-[11px] uppercase tracking-[0.06em]">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cobalt opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-cobalt" />
+              </span>
+              {hero.availability}
+            </p>
           </div>
-          <div className="border-l border-border/60 pl-5 text-sm leading-6 text-muted-foreground md:text-base">
-            {profile.title}. I work across backend architecture, interactive frontends, and AI-assisted data workflows.
+          <div className="mt-10 hidden items-center gap-4 md:flex" data-hero-fade>
+            <UniverseBadge size={92} />
+            <p className="max-w-[12rem] text-sm leading-snug text-char/60">
+              Or skip the reading and walk around my <span className="it text-base text-char">3D campus</span>.
+            </p>
           </div>
         </div>
-        <div className="editorial-rule mt-12 grid gap-7 pt-5 md:mt-20 md:grid-cols-[1fr_auto] md:items-start">
-          <p className="max-w-xl text-base leading-7 text-muted-foreground">
-            Currently learning in public through product builds, hackathons, and systems that connect a technical decision to a useful outcome.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="#work"
-              onClick={(event) => {
-                event.preventDefault();
-                window.history.pushState(null, '', '#work');
-                scrollTo('#work');
-              }}
-              className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
-            >
-              View selected work <ArrowDownRight className="h-4 w-4" />
-            </a>
-            <a
-              href={profile.resumePath}
-              download
-              className="inline-flex items-center gap-2 border border-foreground/30 px-5 py-3 text-sm font-medium transition hover:bg-foreground/10 hover:text-primary"
-            >
-              <Download className="h-4 w-4" /> Download résumé
-            </a>
-          </div>
+
+        <div className="relative col-span-12 lg:col-span-7">
+          <Workbench className="h-auto w-full" />
+        </div>
+      </div>
+
+      <div className="wrap">
+        <LiveName lines={hero.name} className="disp whitespace-nowrap text-[clamp(4.4rem,12.4vw,15.5rem)]" />
+        <div className="mt-3 flex items-center justify-between border-t rule pb-5 pt-3 meta" data-hero-fade>
+          <span className="text-char">{hero.disciplines.join(' / ')}</span>
+          <button onClick={() => scrollTo('#about')} className="u-link hidden text-char sm:inline">Scroll ↓</button>
+          <span className="hidden md:inline">Now: AI/ML Intern, AICTE Idea Lab</span>
         </div>
       </div>
     </section>
