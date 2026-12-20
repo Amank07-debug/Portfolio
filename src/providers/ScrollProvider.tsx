@@ -1,41 +1,26 @@
-import { createContext, type ReactNode } from 'react';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { createContext, useCallback, useMemo, type ReactNode } from 'react';
 
 interface ScrollContextProps {
   scrollTo: (target: string | number | HTMLElement) => void;
 }
 
-export const ScrollContext = createContext<ScrollContextProps>({
-  scrollTo: () => {},
-});
+export const ScrollContext = createContext<ScrollContextProps>({ scrollTo: () => {} });
 
 /**
- * Native scrolling only. Keeping programmatic navigation in one place avoids
- * competing scroll controllers while preserving the fixed-header offset.
+ * Native scrolling. Smoothness comes from CSS `scroll-behavior` (only when the
+ * visitor has not asked for reduced motion), and sections carry
+ * `scroll-margin-top` so the fixed nav never covers a heading.
  */
 export const ScrollProvider = ({ children }: { children: ReactNode }) => {
-  const reducedMotion = usePrefersReducedMotion();
+  const scrollTo = useCallback((target: string | number | HTMLElement) => {
+    if (typeof target === 'number') {
+      window.scrollTo({ top: target });
+      return;
+    }
+    const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
+    el?.scrollIntoView({ block: 'start' });
+  }, []);
 
-  const scrollTo = (target: string | number | HTMLElement) => {
-    const element =
-      typeof target === 'string' ? document.querySelector<HTMLElement>(target) :
-      target instanceof HTMLElement ? target : null;
-
-    const top = element
-      ? element.getBoundingClientRect().top + window.scrollY - 80
-      : typeof target === 'number'
-        ? target
-        : 0;
-
-    window.scrollTo({
-      top: Math.max(0, top),
-      behavior: reducedMotion ? 'auto' : 'smooth',
-    });
-  };
-
-  return (
-    <ScrollContext.Provider value={{ scrollTo }}>
-      {children}
-    </ScrollContext.Provider>
-  );
+  const value = useMemo(() => ({ scrollTo }), [scrollTo]);
+  return <ScrollContext.Provider value={value}>{children}</ScrollContext.Provider>;
 };

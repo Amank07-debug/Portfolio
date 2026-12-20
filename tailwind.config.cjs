@@ -4,79 +4,24 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
-        },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
-        },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
-        },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
-        },
-        border: 'hsl(var(--border))',
-        ring: 'hsl(var(--ring))',
-        surface: 'hsl(var(--surface))',
-        dark: {
-          bg: '#0a0a0f',
-          bg2: '#101018',
-          surface: '#14141f',
-          surface2: '#1a1a28',
-          accent: '#22d3ee',
-          accent2: '#818cf8',
-          accent3: '#c084fc',
-        },
+        // /portfolio design tokens (Amanverse uses its own palette in world.css).
+        ink: '#0B0B0A', // page background
+        'ink-2': '#131311', // raised surface
+        'ink-3': '#1C1B18', // hover surface
+        bone: '#EDEBE6', // primary text
+        'bone-2': '#B9B6AE', // secondary text
+        muted: '#8A877F', // tertiary text / labels
+        accent: '#FF5A1F', // signal orange
+        paper: '#ECE7DD', // light section background
+        'accent-deep': '#B93A08', // accent for text on paper (AA contrast)
       },
       fontFamily: {
-        display: ['Newsreader', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        sans: ['Geist', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['Anton', 'Impact', '"Arial Narrow"', 'sans-serif'],
       },
-      boxShadow: {
-        glow: '0 0 40px -10px hsl(var(--primary) / 0.45)',
-        glass: '0 8px 32px rgba(0, 0, 0, 0.35)',
-      },
-      backgroundImage: {
-        'grid-fade':
-          'linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px)',
-        'radial-glow':
-          'radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--primary) / 0.22), transparent)',
-        'gradient-text':
-          'linear-gradient(90deg, #22d3ee, #818cf8, #c084fc)',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-12px)' },
-        },
-        'fade-up': {
-          '0%': { opacity: '0', transform: 'translateY(16px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '200% 0' },
-          '100%': { backgroundPosition: '-200% 0' },
-        },
-        'blob': {
-          '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
-          '33%': { transform: 'translate(30px, -40px) scale(1.1)' },
-          '66%': { transform: 'translate(-30px, 30px) scale(0.95)' },
-        },
-      },
-      animation: {
-        float: 'float 6s ease-in-out infinite',
-        'fade-up': 'fade-up 0.7s ease-out both',
-        shimmer: 'shimmer 3s linear infinite',
-        blob: 'blob 14s ease-in-out infinite',
-      },
+      maxWidth: { content: '90rem' },
+      transitionTimingFunction: { out: 'cubic-bezier(.2,.7,.2,1)' },
     },
   },
   plugins: [],

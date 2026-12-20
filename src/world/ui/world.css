@@ -1,0 +1,20 @@
+.world-root { position: fixed; inset: 0; overflow: hidden; background: #070a1f; color: #f4efe6; font-family: Geist, system-ui, sans-serif; user-select: none; }
+.world-root canvas { touch-action: none; }
+.font-poster { font-family: Anton, Impact, sans-serif; letter-spacing: .01em; }
+.hud-chip { background: #0b0d1a; border: 1px solid rgba(244,239,230,.18); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.hud-key { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border: 1px solid #f4efe6; border-bottom-width: 3px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #f4efe6; }
+.comic { background: #f4efe6; color: #0b0d1a; border: 3px solid #0b0d1a; box-shadow: 8px 8px 0 #c0262f; }
+.comic-blue { box-shadow: 8px 8px 0 #2f7bff; }
+.halftone { background-image: radial-gradient(currentColor 1.1px, transparent 1.4px); background-size: 7px 7px; }
+.btn-ink { display: inline-flex; align-items: center; gap: .5rem; background: #0b0d1a; color: #f4efe6; padding: .7rem 1.1rem; border: 2px solid #0b0d1a; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; transition: transform .15s, box-shadow .15s, background .15s; box-shadow: 4px 4px 0 #c0262f; }
+.btn-ink:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #c0262f; }
+.btn-ink:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 #c0262f; }
+.btn-red { background: #c0262f; border-color: #0b0d1a; box-shadow: 4px 4px 0 #0b0d1a; }
+.btn-red:hover { box-shadow: 6px 6px 0 #0b0d1a; }
+.letterbox { position: absolute; left: 0; right: 0; height: 11vh; background: #000; transition: transform 1.2s cubic-bezier(.7,0,.2,1); z-index: 5; }
+.panel-in { animation: panel-in .45s cubic-bezier(.2,.9,.2,1.15) both; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(24px) rotate(-1.5deg) scale(.96); } to { opacity: 1; transform: none; } }
+.pop-in { animation: pop-in .18s ease-out both; }
+@keyframes pop-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+.scrollbar-thin::-webkit-scrollbar { width: 6px; } .scrollbar-thin::-webkit-scrollbar-thumb { background: #0b0d1a; }
+@media (prefers-reduced-motion: reduce) { .panel-in, .pop-in { animation: none; } .letterbox { transition: none; } }
