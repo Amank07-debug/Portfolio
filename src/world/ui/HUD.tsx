@@ -123,7 +123,7 @@ export function HUD({ touch }: { touch: boolean }) {
             ✉ Contact
           </a>
         </div>
-        <Link to="/portfolio" className="pointer-events-auto hud-chip px-2.5 py-1.5 hover:bg-[#f4efe6] hover:text-[#0b0d1a]">
+        <Link to="/" className="pointer-events-auto hud-chip px-2.5 py-1.5 hover:bg-[#f4efe6] hover:text-[#0b0d1a]">
           Skip to portfolio →
         </Link>
       </div>

@@ -27,7 +27,7 @@ function Fallback() {
       <div className="comic max-w-md p-6">
         <p className="font-poster text-4xl">NO 3D ON THIS DEVICE</p>
         <p className="mt-3">Your browser doesn't support WebGL, so the campus can't load. Everything is in the regular portfolio.</p>
-        <Link to="/portfolio" className="btn-ink mt-5">Open portfolio →</Link>
+        <Link to="/" className="btn-ink mt-5">Open portfolio →</Link>
       </div>
     </div>
   );

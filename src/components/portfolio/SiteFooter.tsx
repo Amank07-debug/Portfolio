@@ -9,7 +9,7 @@ export function SiteFooter() {
           © {new Date().getFullYear()} {profile.name} · Designed &amp; built in Delhi
         </p>
         <div className="flex gap-6">
-          <Link to="/" className="link hover:text-bone">
+          <Link to="/amanverse" className="link hover:text-bone">
             Amanverse →
           </Link>
           <a href="#top" className="link hover:text-bone">
