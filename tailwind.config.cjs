@@ -4,26 +4,24 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        paper: '#ECE8E1',
-        'paper-2': '#E4DFD6',
-        ink: '#1C1B19',
-        'ink-2': '#5C5850',
-        line: '#C9C2B6',
-        signal: '#FF4D1A',
-        bone: '#EEEBE4',
-        char: '#131313',
-        smoke: '#8A867E',
-        cobalt: '#2B3CFF',
+        // /portfolio design tokens (Amanverse uses its own palette in world.css).
+        ink: '#0B0B0A', // page background
+        'ink-2': '#131311', // raised surface
+        'ink-3': '#1C1B18', // hover surface
+        bone: '#EDEBE6', // primary text
+        'bone-2': '#B9B6AE', // secondary text
+        muted: '#8A877F', // tertiary text / labels
+        accent: '#FF5A1F', // signal orange
+        paper: '#ECE7DD', // light section background
+        'accent-deep': '#B93A08', // accent for text on paper (AA contrast)
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-        sans: ['Geist', 'system-ui', 'sans-serif'],
-        mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
-        arch: ['Archivo', 'system-ui', 'sans-serif'],
-        serif: ['Newsreader', 'Georgia', 'serif'],
-        plex: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        sans: ['Geist', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['Anton', 'Impact', '"Arial Narrow"', 'sans-serif'],
       },
-      letterSpacing: { tightest: '-.055em' },
+      maxWidth: { content: '90rem' },
+      transitionTimingFunction: { out: 'cubic-bezier(.2,.7,.2,1)' },
     },
   },
   plugins: [],

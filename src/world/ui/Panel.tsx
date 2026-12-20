@@ -47,11 +47,12 @@ function body(id: LocationId) {
           </Section>
           <Section label="The journey so far">
             <ul className="space-y-2 text-sm">
-              <li><b>2024:</b> joined the USICT Training & Placement core team.</li>
+              <li><b>Sep 2024:</b> joined the USICT Training & Placement core team.</li>
               {achievements.map((a) => (
                 <li key={a.title}><b>{a.title}:</b> {a.detail}</li>
               ))}
-              <li><b>Jun 2026:</b> started as an AI/ML intern at AICTE Idea Lab, GGSIPU.</li>
+              <li><b>Jun 2026:</b> AI/ML intern at AICTE Idea Lab, GGSIPU.</li>
+              <li><b>Jul–Oct 2026:</b> Data Science intern at GreenCell Mobility.</li>
             </ul>
           </Section>
         </>
@@ -83,9 +84,6 @@ function body(id: LocationId) {
               </ul>
             </Section>
           ))}
-          <Section label="GreenCell Mobility internship">
-            <Pending>Details pending. This role isn't on my résumé yet, so I've left it blank instead of guessing.</Pending>
-          </Section>
         </>
       );
     case 'library':

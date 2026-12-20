@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState, type PointerEvent } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 /**
  * Illustrated studies of each project (the repo has no screenshots). Each has
@@ -15,7 +16,7 @@ export function TerraFigure() {
   const [split, setSplit] = useState(0.55);
   const box = useRef<SVGSVGElement>(null);
   const cols = 22;
-  const rows = 13;
+  const rows = 11;
   const cells = useMemo(
     () =>
       Array.from({ length: cols * rows }, (_, i) => {
@@ -27,48 +28,66 @@ export function TerraFigure() {
       }),
     [],
   );
-  const ramp = (v: number, after: boolean) => {
-    const t = after ? v * 0.55 : v; // after the simulated policy, heat drops
-    if (t > 0.75) return '#E2482D';
-    if (t > 0.55) return '#F08A3C';
-    if (t > 0.35) return '#F2C14E';
-    if (t > 0.18) return '#9DBF6B';
-    return '#4E8F5A';
-  };
-  const move = (e: PointerEvent<SVGSVGElement>) => {
-    const r = box.current!.getBoundingClientRect();
-    setSplit(Math.min(0.97, Math.max(0.03, (e.clientX - r.left) / r.width)));
-  };
   const W = 880;
-  const H = 520;
+  const H = 440;
   const cw = W / cols;
   const ch = H / rows;
+  // The two grids never change; only the clip and the handle follow the pointer.
+  const grids = useMemo(() => {
+    const ramp = (v: number, after: boolean) => {
+      const t = after ? v * 0.55 : v; // after the simulated policy, heat drops
+      if (t > 0.75) return '#E2482D';
+      if (t > 0.55) return '#F08A3C';
+      if (t > 0.35) return '#F2C14E';
+      if (t > 0.18) return '#9DBF6B';
+      return '#4E8F5A';
+    };
+    return [false, true].map((after) =>
+      cells.map((k) => (
+        <rect key={k.c + '-' + k.r} x={k.c * cw + 2} y={k.r * ch + 2} width={cw - 4} height={ch - 4} fill={k.river ? '#2C4A63' : ramp(k.v, after)} opacity={k.river ? 1 : 0.92} />
+      )),
+    );
+  }, [cells, cw, ch]);
+  const clamp = (v: number) => Math.min(0.97, Math.max(0.03, v));
+  const move = (e: PointerEvent<SVGSVGElement>) => {
+    const r = box.current!.getBoundingClientRect();
+    setSplit(clamp((e.clientX - r.left) / r.width));
+  };
+  const key = (e: KeyboardEvent<SVGSVGElement>) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      setSplit((v) => clamp(v + (e.key === 'ArrowLeft' ? -0.05 : 0.05)));
+    }
+  };
 
   return (
-    <svg ref={box} viewBox={`0 0 ${W} ${H}`} className="h-full w-full cursor-ew-resize touch-pan-y" onPointerMove={move} role="img" aria-label="Illustrated TerraVision heat grid with a before and after comparison">
+    <svg
+      ref={box}
+      viewBox={`0 0 ${W} ${H}`}
+      className="h-full w-full cursor-ew-resize touch-pan-y"
+      onPointerMove={move}
+      onKeyDown={key}
+      tabIndex={0}
+      role="slider"
+      aria-label="TerraVision illustration: before and after comparison. Use the left and right arrow keys to move the divider."
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(split * 100)}
+    >
       <rect width={W} height={H} fill="#1B1712" />
       <defs>
         <clipPath id="tv-after">
           <rect x={split * W} y={0} width={W} height={H} />
         </clipPath>
       </defs>
-      {[false, true].map((after) => (
-        <g key={String(after)} clipPath={after ? 'url(#tv-after)' : undefined}>
-          {cells.map((k) =>
-            k.river ? (
-              <rect key={k.c + '-' + k.r} x={k.c * cw + 2} y={k.r * ch + 2} width={cw - 4} height={ch - 4} fill="#2C4A63" />
-            ) : (
-              <rect key={k.c + '-' + k.r} x={k.c * cw + 2} y={k.r * ch + 2} width={cw - 4} height={ch - 4} fill={ramp(k.v, after)} opacity={0.92} />
-            ),
-          )}
-        </g>
-      ))}
+      <g>{grids[0]}</g>
+      <g clipPath="url(#tv-after)">{grids[1]}</g>
       <line x1={split * W} y1={0} x2={split * W} y2={H} stroke="#F4EFE6" strokeWidth={2} />
       <g transform={`translate(${split * W} ${H / 2})`}>
         <circle r={20} fill="#F4EFE6" />
         <path d="M -7 -6 L -12 0 L -7 6 M 7 -6 L 12 0 L 7 6" stroke="#1B1712" strokeWidth={2} fill="none" />
       </g>
-      <g fontFamily="IBM Plex Mono, monospace" fontSize={13} letterSpacing=".08em" fill="#F4EFE6">
+      <g fontFamily="Geist Mono, monospace" fontSize={13} letterSpacing=".08em" fill="#F4EFE6">
         <text x={22} y={34}>BEFORE</text>
         <text x={W - 22} y={34} textAnchor="end">AFTER · SIMULATED</text>
         <text x={22} y={H - 22} opacity={0.75}>AQI · HEAT · EV · GREEN COVER</text>
@@ -79,6 +98,7 @@ export function TerraFigure() {
 
 /* ───────── Akhada: topographic map, gym pins, a search radius ───────── */
 export function AkhadaFigure() {
+  const reduced = usePrefersReducedMotion();
   const contours = useMemo(() => {
     const out: string[] = [];
     const centres = [
@@ -124,7 +144,7 @@ export function AkhadaFigure() {
         <path d="M 160 -10 C 220 140, 160 300, 260 540" />
       </g>
       <circle cx={me[0]} cy={me[1]} r={150} fill="#C8553D" fillOpacity={0.09} stroke="#C8553D" strokeWidth={1.5} strokeDasharray="6 7">
-        <animate attributeName="r" values="140;158;140" dur="5s" repeatCount="indefinite" />
+        {!reduced && <animate attributeName="r" values="140;158;140" dur="5s" repeatCount="indefinite" />}
       </circle>
       <circle cx={me[0]} cy={me[1]} r={9} fill="#131313" />
       <circle cx={me[0]} cy={me[1]} r={18} fill="none" stroke="#131313" strokeWidth={1.5} />
@@ -134,7 +154,7 @@ export function AkhadaFigure() {
           <circle cy={-30} r={5} fill="#E6D7BF" />
         </g>
       ))}
-      <g fontFamily="IBM Plex Mono, monospace" fontSize={13} fill="#131313" letterSpacing=".04em">
+      <g fontFamily="Geist Mono, monospace" fontSize={13} fill="#131313" letterSpacing=".04em">
         <rect x={22} y={22} width={344} height={34} fill="#131313" />
         <text x={36} y={44} fill="#E6D7BF">ST_DWithin(gym.geom, :me, :radius)</text>
         <text x={858} y={498} textAnchor="end" opacity={0.7}>3 GYMS IN RANGE</text>
@@ -145,6 +165,7 @@ export function AkhadaFigure() {
 
 /* ───────── NavDrishti: three live channels and alert spikes ───────── */
 export function NavFigure() {
+  const reduced = usePrefersReducedMotion();
   const K = (Math.PI * 2) / 880; // periodic over one viewport so the scroll loops seamlessly
   const wave = (seed: number, amp: number, spikes: number[]) => {
     let d = '';
@@ -178,16 +199,16 @@ export function NavFigure() {
           <g className="nav-scroll">
             <path d={c.d} fill="none" stroke={c.color} strokeWidth={2} />
           </g>
-          <text x={20} y={-56} fontFamily="IBM Plex Mono, monospace" fontSize={12} letterSpacing=".1em" fill={c.color}>
+          <text x={20} y={-56} fontFamily="Geist Mono, monospace" fontSize={12} letterSpacing=".1em" fill={c.color}>
             {c.label}
           </text>
         </g>
       ))}
-      <g fontFamily="IBM Plex Mono, monospace" fontSize={13} letterSpacing=".06em">
+      <g fontFamily="Geist Mono, monospace" fontSize={13} letterSpacing=".06em">
         <rect x={680} y={22} width={178} height={34} fill="#7BE0A6" />
         <text x={769} y={44} textAnchor="middle" fill="#0E1230">ALERT &lt; 1 S</text>
         <circle cx={30} cy={496} r={5} fill="#7BE0A6">
-          <animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite" />
+          {!reduced && <animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite" />}
         </circle>
         <text x={44} y={501} fill="#F4EFE6" opacity={0.8}>WEBSOCKET · STREAMING</text>
       </g>
