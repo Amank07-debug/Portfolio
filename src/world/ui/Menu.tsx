@@ -34,7 +34,7 @@ export function Menu() {
         </div>
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t-[3px] border-[#0b0d1a] px-5 py-4">
           <div className="flex flex-wrap gap-2">
-            <Link to="/portfolio" className="btn-ink btn-red">Recruiter view →</Link>
+            <Link to="/" className="btn-ink btn-red">Recruiter view →</Link>
             <a href={profile.resumePath} download className="btn-ink">Résumé ↓</a>
             <a href={`mailto:${profile.email}`} className="btn-ink">Email me</a>
           </div>

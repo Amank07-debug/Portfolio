@@ -24,7 +24,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       { id: 'linkedin', group: 'Open', label: 'LinkedIn', hint: 'aman-kumar-debug', run: ext(profile.socials.linkedin) },
       { id: 'leetcode', group: 'Open', label: 'LeetCode', hint: 'amankumar2019', run: ext(profile.socials.leetcode) },
       { id: 'email', group: 'Open', label: 'Email', hint: profile.email, run: () => (window.location.href = `mailto:${profile.email}`) },
-      { id: 'world', group: 'Open', label: 'Amanverse', hint: 'Walk my 3D campus', run: () => navigate('/') },
+      { id: 'world', group: 'Open', label: 'Amanverse', hint: 'Walk my 3D campus', run: () => navigate('/amanverse') },
     ];
   }, [navigate]);
 

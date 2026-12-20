@@ -30,7 +30,7 @@ export function Intro() {
               <button className="btn-ink btn-red text-base" disabled={phase === 'loading'} onClick={() => setPhase('playing')}>
                 {phase === 'loading' ? 'Loading campus…' : 'Enter my universe ▸'}
               </button>
-              <Link to="/portfolio" className="font-mono text-xs uppercase tracking-[0.1em] text-[#f4efe6]/80 underline-offset-4 hover:underline">
+              <Link to="/" className="font-mono text-xs uppercase tracking-[0.1em] text-[#f4efe6]/80 underline-offset-4 hover:underline">
                 Skip to portfolio →
               </Link>
             </div>

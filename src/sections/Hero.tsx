@@ -76,7 +76,7 @@ function Explorer({ active, onOpen }: { active: string; onOpen: (name: string) =
                 </button>
               </li>
               <li>
-                <Link to="/" className={row(false)}>
+                <Link to="/amanverse" className={row(false)}>
                   <span className="w-5 shrink-0 text-[0.6rem] font-semibold text-accent" aria-hidden="true">
                     3D
                   </span>

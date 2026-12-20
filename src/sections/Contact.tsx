@@ -87,7 +87,7 @@ export default function Contact() {
             </li>
           ))}
           <li>
-            <Link to="/" className="group flex flex-col gap-1 px-1 py-5 transition-colors hover:bg-ink-2/80 sm:px-5">
+            <Link to="/amanverse" className="group flex flex-col gap-1 px-1 py-5 transition-colors hover:bg-ink-2/80 sm:px-5">
               <span className="flex items-center justify-between font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted">
                 Amanverse
                 <span className="arrow arrow-e text-accent" aria-hidden="true">

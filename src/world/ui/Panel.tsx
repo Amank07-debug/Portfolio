@@ -132,7 +132,7 @@ export function Panel() {
         <div className="scrollbar-thin relative space-y-4 overflow-y-auto p-5 pt-6">{body(panel)}</div>
         <footer className="flex items-center justify-between border-t-2 border-[#0b0d1a] px-5 py-2.5 font-mono text-[10px] uppercase tracking-wider">
           <span><span className="hud-key !border-[#0b0d1a] !text-[#0b0d1a]">Esc</span> back to campus</span>
-          <Link to="/portfolio" className="underline">Plain portfolio →</Link>
+          <Link to="/" className="underline">Plain portfolio →</Link>
         </footer>
       </div>
     </div>
